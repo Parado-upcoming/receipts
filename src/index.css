@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-rule: var(--rule);
+  --color-panel: var(--panel);
+  --color-alert: var(--alert);
+  --color-muted-foreground: var(--muted-foreground);
+  --font-display: "Archivo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Editorial brutalist palette */
+  --background: oklch(0.925 0.003 150); /* #E6E8E6 */
+  --panel: oklch(0.845 0.003 150); /* #CED0CE */
+  --foreground: oklch(0.295 0.017 220); /* #253237 */
+  --muted-foreground: oklch(0.505 0.015 230); /* #5C6B73 */
+  --rule: oklch(0.845 0.003 150);
+  --alert: oklch(0.635 0.195 29); /* #E8543E */
+}
+
+* {
+  border-color: var(--color-rule);
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  min-height: 100vh;
+}
+
+@utility microlabel {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+  font-weight: 500;
+}
+
+@utility rule-line {
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+@keyframes rec-blink {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0.35;
+  }
+}
