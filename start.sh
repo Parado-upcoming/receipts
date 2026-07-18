@@ -5,14 +5,24 @@ set -e
 cd "$(dirname "$0")"
 
 echo "Checking Supermemory Local..."
-if lsof -i :6767 >/dev/null 2>&1; then
+if curl -sf http://localhost:6767/v3/health >/dev/null 2>&1; then
   echo "  already running on port 6767"
 else
   echo "  starting..."
   set -a; source .env; set +a
   nohup ~/.supermemory/bin/supermemory-server > /tmp/supermemory-server.log 2>&1 &
-  sleep 3
-  if lsof -i :6767 >/dev/null 2>&1; then
+  # Boot time varies (2-9s depending on whether it needs to reload the local
+  # embeddings model) — poll its actual health endpoint instead of guessing
+  # a fixed sleep, which was giving false "FAILED to start" negatives.
+  started=false
+  for i in $(seq 1 30); do
+    if curl -sf http://localhost:6767/v3/health >/dev/null 2>&1; then
+      started=true
+      break
+    fi
+    sleep 1
+  done
+  if [ "$started" = true ]; then
     echo "  started"
   else
     echo "  FAILED to start — check /tmp/supermemory-server.log"
